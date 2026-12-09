@@ -1,0 +1,21 @@
+# Micro820 Modbus TCP example.
+#   naut check .          compile + validate the Modbus plan offline
+#   naut run .            poll the Micro820 at 192.168.1.2 and serve the dashboard
+#   naut test -m memory.yaml .   acceptance tests in virtual time, no PLC needed
+name: micro820-modbus
+server:
+  addr: "127.0.0.1:8080"
+tasks:
+  - program: main.ld
+    scan: 50ms
+  - program: analog.st
+    scan: 100ms
+tag-files: [tags/modbus.yaml]
+tags:
+  - { name: HighLimit, role: state, type: UINT, init: 3000, desc: "AI_00 alarm threshold, raw counts" }
+  - { name: MotorRun, role: state, type: BOOL, init: false }
+  - { name: CommsFault, role: state, type: BOOL, init: true }
+driver:
+  type: modbus
+  manifest: modbus_manifest.yaml
+  scan-rate: 100ms

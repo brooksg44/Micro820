@@ -1,0 +1,65 @@
+# Acceptance tests in virtual time: naut test -m memory.yaml .
+tests:
+  - name: nothing is commanded while the Micro820 is offline
+    given: { M820__Online: false, M820_DI_00_EStop: true, M820_DI_01_Stop: true, M820_DI_02_GreenNO: true, M820_AI_00: 2000 }
+    advance: 3s
+    expect: { CommsFault: true, MotorRun: false, M820_DO_01_RedPL: false, M820_DO_02_GreenPL: false, M820_AO_00: 0 }
+
+  - name: start seals in MotorRun and each permissive can drop it
+    steps:
+      - given: { M820__Online: true, M820_DI_00_EStop: true, M820_DI_01_Stop: true, M820_DI_02_GreenNO: true }
+        scans: 1
+        expect: { CommsFault: false, MotorRun: true, M820_DO_02_GreenPL: true }
+      - given: { M820_DI_02_GreenNO: false }
+        scans: 1
+        expect: { MotorRun: true }
+      - given: { M820_DI_01_Stop: false }
+        scans: 1
+        expect: { MotorRun: false, M820_DO_02_GreenPL: false }
+      - given: { M820_DI_01_Stop: true, M820_DI_02_GreenNO: true }
+        scans: 1
+        expect: { MotorRun: true }
+      - given: { M820_DI_00_EStop: false, M820_DI_02_GreenNO: false }
+        scans: 1
+        expect: { MotorRun: false }
+      - given: { M820_DI_00_EStop: true, M820_DI_02_GreenNO: true }
+        scans: 1
+        expect: { MotorRun: true }
+      - given: { M820_DI_02_GreenNO: false, M820__Online: false }
+        scans: 1
+        expect: { MotorRun: false, CommsFault: true }
+
+  - name: heartbeat DO_01 toggles once a second while online
+    given: { M820__Online: true }
+    steps:
+      - advance: 1100ms
+        expect: { M820_DO_01_RedPL: true }
+      - advance: 1000ms
+        expect: { M820_DO_01_RedPL: false }
+
+  - name: inputs are echoed to outputs
+    given: { M820__Online: true, M820_DI_05_BlueNC: true, M820_DI_04_BlueNO: false }
+    steps:
+      - scans: 1
+        expect: { M820_DO_04_YellowPL: true, M820_DO_05_BluePL: false }
+      - given: { M820_DI_04_BlueNO: true }
+        scans: 1
+        expect: { M820_DO_05_BluePL: true }
+
+  - name: DI_03 is echoed to DO_03
+    steps:
+      - given: { M820__Online: true, M820_DI_03_WhiteNO: false }
+        scans: 1
+        expect: { M820_DO_03_WhitePL: false }
+      - given: { M820_DI_03_WhiteNO: true }
+        scans: 1
+        expect: { M820_DO_03_WhitePL: true }
+
+  - name: AO_00 follows AI_00 and holds on comms loss
+    steps:
+      - given: { M820__Online: true, M820_AI_00: 2048 }
+        advance: 200ms
+        expect: { M820_AO_00: 2048 }
+      - given: { M820__Online: false, M820_AI_00: 100 }
+        advance: 200ms
+        expect: { M820_AO_00: 2048 }

@@ -1,0 +1,47 @@
+# Hand-written Modbus device map for the Allen-Bradley Micro820 at 192.168.1.2.
+# Regenerate the committed manifest + tag file after any change:
+#   naut modbus import --map devices.yaml
+#
+# The Micro820 is the Modbus TCP *server*; nautilus is the client.
+# Addresses here are 0-based PDU addresses (CCW 00001 -> coil 0, 10001 -> discrete 0,
+# 30001 -> input 0, 40001 -> holding 0), matching CCW "Controller - Modbus Mapping":
+#   ModbusOutputs  BOOL[0..6]   00001-00007  -> coil     0..6   (written by nautilus)
+#   ModbusInputs   BOOL[0..11]  10001-10012  -> discrete 0..11  (read)
+#   ModbusReadReg  WORD[0..3]   30001-30004  -> input    0..3   (read)
+#   ModbusWriteReg WORD         40001        -> holding  0      (written by nautilus)
+#
+# ProgMapModbus on the Micro820 passes these straight through to embedded I/O:
+#   ModbusInputs[n] := _IO_EM_DI_nn   _IO_EM_DO_nn := ModbusOutputs[n]
+#   ModbusReadReg[n] := _IO_EM_AI_nn  _IO_EM_AO_00 := ModbusWriteReg
+# so tags are named after the physical point (M820_DI_00, M820_AO_00, ...).
+devices:
+  micro820:
+    description: Allen-Bradley Micro820 (2080-LC20-20QBB) Modbus TCP server
+    timeout: 1s
+    registers:
+      - {tag: DO_00_Alarm, address: 0, table: coil, writable: true, init: false, desc: "_IO_EM_DO_00 via ModbusOutputs[0] - alarm"}
+      - {tag: DO_01_RedPL, address: 1, table: coil, writable: true, init: false, desc: "_IO_EM_DO_01 via ModbusOutputs[1] - red pilot light / heartbeat"}
+      - {tag: DO_02_GreenPL, address: 2, table: coil, writable: true, init: false, desc: "_IO_EM_DO_02 via ModbusOutputs[2] - green pilot light / MotorRun indication"}
+      - {tag: DO_03_WhitePL, address: 3, table: coil, writable: true, init: false, desc: "_IO_EM_DO_03 via ModbusOutputs[3] - white pilot light / loopback of DI_03"}
+      - {tag: DO_04_YellowPL, address: 4, table: coil, writable: true, init: false, desc: "_IO_EM_DO_04 via ModbusOutputs[4] - yellow pilot light / loopback of DI_05"}
+      - {tag: DO_05_BluePL, address: 5, table: coil, writable: true, init: false, desc: "_IO_EM_DO_05 via ModbusOutputs[5] - blue pilot light / loopback of DI_04"}
+      - {tag: DO_06, address: 6, table: coil, writable: true, init: false, desc: "_IO_EM_DO_06 via ModbusOutputs[6]"}
+      - {tag: DI_00_EStop, address: 0, table: discrete, init: false, desc: "_IO_EM_DI_00 via ModbusInputs[0] - E-stop input"}
+      - {tag: DI_01_Stop, address: 1, table: discrete, init: false, desc: "_IO_EM_DI_01 via ModbusInputs[1] - stop pushbutton input"}
+      - {tag: DI_02_GreenNO, address: 2, table: discrete, init: false, desc: "_IO_EM_DI_02 via ModbusInputs[2] - green normally open pushbutton"}
+      - {tag: DI_03_WhiteNO, address: 3, table: discrete, init: false, desc: "_IO_EM_DI_03 via ModbusInputs[3] - white normally open pushbutton"}
+      - {tag: DI_04_BlueNO, address: 4, table: discrete, init: false, desc: "_IO_EM_DI_04 via ModbusInputs[4] - blue normally open contact"}
+      - {tag: DI_05_BlueNC, address: 5, table: discrete, init: false, desc: "_IO_EM_DI_05 via ModbusInputs[5] - blue normally closed contact"}
+      - {tag: DI_06, address: 6, table: discrete, init: false, desc: "_IO_EM_DI_06 via ModbusInputs[6]"}
+      - {tag: DI_07, address: 7, table: discrete, init: false, desc: "_IO_EM_DI_07 via ModbusInputs[7]"}
+      - {tag: DI_08, address: 8, table: discrete, init: false, desc: "_IO_EM_DI_08 via ModbusInputs[8]"}
+      - {tag: DI_09, address: 9, table: discrete, init: false, desc: "_IO_EM_DI_09 via ModbusInputs[9]"}
+      - {tag: DI_10, address: 10, table: discrete, init: false, desc: "_IO_EM_DI_10 via ModbusInputs[10]"}
+      - {tag: DI_11, address: 11, table: discrete, init: false, desc: "_IO_EM_DI_11 via ModbusInputs[11]"}
+      - {tag: AI_00, address: 0, table: input, format: uint16, init: 0, desc: "_IO_EM_AI_00 via ModbusReadReg[0] (raw counts)"}
+      - {tag: AI_01, address: 1, table: input, format: uint16, init: 0, desc: "_IO_EM_AI_01 via ModbusReadReg[1] (raw counts)"}
+      - {tag: AI_02, address: 2, table: input, format: uint16, init: 0, desc: "_IO_EM_AI_02 via ModbusReadReg[2] (raw counts)"}
+      - {tag: AI_03, address: 3, table: input, format: uint16, init: 0, desc: "_IO_EM_AI_03 via ModbusReadReg[3] (raw counts)"}
+      - {tag: AO_00, address: 0, table: holding, format: uint16, writable: true, init: 0, desc: "_IO_EM_AO_00 via ModbusWriteReg (raw counts)"}
+instances:
+  - {id: M820, type: micro820, host: 192.168.1.2, unit-id: 1, desc: Micro820 on the bench}
