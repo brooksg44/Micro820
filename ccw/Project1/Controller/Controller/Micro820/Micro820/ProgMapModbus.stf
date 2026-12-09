@@ -1,0 +1,33 @@
+PROGRAM ProgMapModbus
+// Inputs
+ModbusInputs[0] := _IO_EM_DI_00;
+ModbusInputs[1] := _IO_EM_DI_01;
+ModbusInputs[2] := _IO_EM_DI_02;
+ModbusInputs[3] := _IO_EM_DI_03;
+ModbusInputs[4] := _IO_EM_DI_04;
+ModbusInputs[5] := _IO_EM_DI_05;
+ModbusInputs[6] := _IO_EM_DI_06;
+ModbusInputs[7] := _IO_EM_DI_07;
+ModbusInputs[8] := _IO_EM_DI_08;
+ModbusInputs[9] := _IO_EM_DI_09;
+ModbusInputs[10] := _IO_EM_DI_10;
+ModbusInputs[11] := _IO_EM_DI_11;
+
+//Outputs
+_IO_EM_DO_00 := ModbusOutputs[0];
+_IO_EM_DO_01 := ModbusOutputs[1];
+_IO_EM_DO_02 := ModbusOutputs[2];
+_IO_EM_DO_03 := ModbusOutputs[3];
+_IO_EM_DO_04 := ModbusOutputs[4];
+_IO_EM_DO_05 := ModbusOutputs[5];
+_IO_EM_DO_06 := ModbusOutputs[6];
+
+// Analog Inputs
+ModbusReadReg[0] := _IO_EM_AI_00;
+ModbusReadReg[1] := _IO_EM_AI_01;
+ModbusReadReg[2] := _IO_EM_AI_02;
+ModbusReadReg[3] := _IO_EM_AI_03;
+
+// Analog Outputs
+_IO_EM_AO_00 := ModbusWriteReg;
+END_PROGRAM

@@ -1,0 +1,34 @@
+<modbusServer Version="2.0">
+  <modbusRegister name="COILS">
+    <mapping variable="ModbusOutputs" parent="Micro820" dataType="AnyArray" address="00001" va="0x578">
+      <MBVarInfo ElemType="AnyArray" SubElemType="Bool" DataTypeSize="7">
+        <MBArrayInfo ArrayDimension="1">
+          <MBArrayDimensionInfo Index="0" Upper="6" Lower="0" />
+        </MBArrayInfo>
+      </MBVarInfo>
+    </mapping>
+  </modbusRegister>
+  <modbusRegister name="DISCRETES_INPUTS">
+    <mapping variable="ModbusInputs" parent="Micro820" dataType="AnyArray" address="10001" va="0x56c">
+      <MBVarInfo ElemType="AnyArray" SubElemType="Bool" DataTypeSize="12">
+        <MBArrayInfo ArrayDimension="1">
+          <MBArrayDimensionInfo Index="0" Upper="11" Lower="0" />
+        </MBArrayInfo>
+      </MBVarInfo>
+    </mapping>
+  </modbusRegister>
+  <modbusRegister name="INPUT_REGISTERS">
+    <mapping variable="ModbusReadReg" parent="Micro820" dataType="AnyArray" address="30001" va="0x580">
+      <MBVarInfo ElemType="AnyArray" SubElemType="Word" DataTypeSize="8">
+        <MBArrayInfo ArrayDimension="1">
+          <MBArrayDimensionInfo Index="0" Upper="3" Lower="0" />
+        </MBArrayInfo>
+      </MBVarInfo>
+    </mapping>
+  </modbusRegister>
+  <modbusRegister name="HOLDING_REGISTERS">
+    <mapping variable="ModbusWriteReg" parent="Micro820" dataType="Word" address="40001" va="0x456">
+      <MBVarInfo ElemType="Word" SubElemType="Any" DataTypeSize="2" />
+    </mapping>
+  </modbusRegister>
+</modbusServer>

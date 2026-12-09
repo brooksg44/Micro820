@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DevicePreferences xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Micro800ConnectionPath>GREGORYBBROEC72!AB_ETH-1\192.168.1.2</Micro800ConnectionPath>
+  <RSLCPath>GREGORYBBROEC72!AB_ETH-1\192.168.1.2</RSLCPath>
+  <FTLPath />
+</DevicePreferences>
